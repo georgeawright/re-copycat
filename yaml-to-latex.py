@@ -4,7 +4,7 @@
 
 def generate_latex_metadata(filename, article):
 
-    abstract = article.abstract.replace("&", "\&")
+    abstract = article.abstract.replace("&", r"\&").replace("%", r"\%")
     
     content = (
         "% DO NOT EDIT - automatically generated from {filename}\n\n"
@@ -51,9 +51,14 @@ def generate_latex_metadata(filename, article):
 
     for author in article.authors:
         affiliations = ",".join(author.affiliations)
-        if len(author.orcid) > 0:
-            affiliations += ",\\orcid{%s}" % author.orcid
-        content += "\\author[%s]{%s}\n" % (affiliations, author.name)
+        if affiliations:
+            if author.orcid:
+                affiliations += ",\\orcid{%s}" % author.orcid
+            content += "\\author[%s]{%s}\n" % (affiliations, author.name)
+        elif author.orcid:
+            content += "\\author{%s\\textsuperscript{\\orcid{%s}}}\n" % (author.name, author.orcid)
+        else:
+            content += "\\author{%s}\n" % author.name
 
     for a in article.affiliations:
         if len(a.address) > 0:

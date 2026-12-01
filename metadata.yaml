@@ -5,84 +5,69 @@
 #  - For a successful replication, it should be prefixed with "[Re]"
 #  - For a failed replication, it should be prefixed with "[¬Re]"
 #  - For other article types, no instruction (but please, not too long)
-title: "ReScience (R)evolution"
+title: "[Re] Copycat: a Replication of the Classic Model of Analogy-Making"
 
 # List of authors with name, orcid number, email and affiliation
 # Affiliation "*" means contact author (required even for single-authored papers)
 # To include author suffix format name as Last Suffix, First M.I. (e.g. Schackart III, Kenneth E.)
 authors:
-  - name: Konrad Hinsen
-    orcid: 0000-0003-0330-9428
-    email: konrad.hinsen@cnrs.fr
-    affiliations: 1,2
-    
-  - name: Nicolas P. Rougier
-    orcid: 0000-0002-6972-589X
-    email: Nicolas.Rougier@inria.fr
-    affiliations: 3,4,5,*      # * is for contact author
+  - name: George Alexander Wright
+    orcid: 0000-0002-2036-7737
+    email: me@georgeaw.com
+    affiliations: "*"      # * is for contact author
 
 # List of affiliations with code (corresponding to author affiliations), name
 # and address. You can also use these affiliations to add text such as "Equal
 # contributions" as name (with no address).
-affiliations:
-  - code:    1
-    name:    Centre de Biophysique Moléculaire, CNRS UPR4301
-    address: Orléans, France
-    
-  - code:    2
-    name:    Synchrotron SOLEIL, Division Expériences
-    address: Gif sur Yvette, France
-    
-  - code:    3
-    name:    INRIA Bordeaux Sud-Ouest
-    address: Bordeaux, France
-    
-  - code:    4
-    name:    LaBRI, Université de Bordeaux, Institut Polytechnique de Bordeaux,
-             Centre National de la Recherche Scientifique, UMR 5800
-    address: Talence, France
-    
-  - code:    5
-    name:    Institut des Maladies Neurodégénératives, Université  de Bordeaux,
-             Centre National de la Recherche Scientifique, UMR 5293
-    address: Bordeaux, France
+affiliations: []
 
 
 # List of keywords (adding the programming language might be a good idea)
-keywords: rescience c, rescience x
+keywords: analogy-making, cognitive modeling, Copycat, replication, Python, FARG
 
 # Code URL and DOI/SWH (url is mandatory for replication, doi after acceptance)
 # You can get a DOI for your code from Zenodo, or an SWH identifier from
 # Software Heritage.
 #   see https://guides.github.com/activities/citable-code/
 code:
-  - url: https://github.com/rescience-c/template
+  - url: https://github.com/georgeawright/cattykit/tree/copycat-replication-v0.1.1/experiments/copycat-replication
   - doi: 
   - swh: 
 
 # Data URL and DOI (optional if no data)
 data:
-  - url:
+  - url: https://github.com/georgeawright/cattykit/tree/copycat-replication-v0.1.1/datasets/copycat-replication
   - doi:
 
 # Information about the original article that has been replicated
 replication:
- - cite: # Full textual citation
- - bib:  # Bibtex key (if any) in your bibliography file
- - url:  # URL to the PDF, try to link to a non-paywall version
- - doi:  # Regular digital object identifier
+ - cite: "Mitchell, Melanie. 1993. Analogy-Making as Perception: A Computer Model. MIT Press."
+ - bib: Mitchell1993
+ - url:  https://archive.org/details/analogymakingasp0000mitc/page/n5/mode/2up
+ - doi: 10.5555/152203
 
 # Don't forget to surround abstract with double quotes
-abstract: "Three years have passed since ReScience published its first article
-           and since September 2015, things have been going steadily. We're
-           still alive, independent and without a budget. In the meantime, we
-           have published around 20 articles (mostly in computational
-           neuroscience & computational ecology) and the initial has grown
-           from around 10 to roughly 100 members (editors and reviewers), we
-           have advertised ReScience at several conferences worldwide, gave
-           some interviews and we published an article introducing ReScience in
-           PeerJ. Based on our experience at managing the journal during these
-           three years, we think the time is ripe for proposing some changes."
+abstract: "Copycat is a stochastic computer model of analogy-making developed by
+  Mitchell (1993). It solves analogies on strings via a large number of
+  codelets operating in a shared workspace and uses a temperature score to
+  rate workspace quality and modulate its own degree of randomness. Copycat
+  became influential within certain branches of cognitive science and
+  artificial intelligence, but further study of it has been constrained by
+  the difficulty of running its original Lisp implementation on contemporary
+  computers. This paper presents a replication study of Mitchell's published
+  experiments on Copycat involving 1,000 runs on each of a set of 29 analogy
+  problems. The study uses a Python re-implementation of Copycat. The
+  re-implementation's overall answer distributions, mean final temperature
+  scores per answer, and mean run length per problem are close to the
+  originally reported values (the mean empirical overlap in answer
+  distributions is 98.3%; mean absolute error in temperature scores weighted
+  by answer frequency is 0.005; and mean relative error in codelets run is
+  0.030). An accurate re-implementation permits further analysis of the
+  model including: a statistical analysis of the effects of increasing the
+  precision of the temperature score and other internal numerical values;
+  and an analysis of the handling of so-called snags. The re-implementation
+  also provides a basis for further study and extension of Copycat and
+  related architectures."
 
 # Bibliography file (yours)
 bibliography: bibliography.bib
@@ -92,14 +77,14 @@ bibliography: bibliography.bib
 #  * Editorial
 #  * Letter
 #  * Replication
-type: Editorial
+type: Replication
 
 # Scientific domain of the article (e.g. Computational Neuroscience)
 #  (one domain only & try to be not overly specific)
-domain: 
+domain: Cognitive Science
 
 # Coding language (main one only if several)
-language:
+language: Python
 
   
 # To be filled by the author(s) after acceptance
@@ -122,7 +107,7 @@ contributors:
 
 # This information will be provided by the editor
 dates:
-  - received:  November 1, 2018
+  - received:
   - accepted:
   - published: 
 
@@ -136,5 +121,5 @@ article:
 journal:
   - name:   "ReScience C"
   - issn:   2430-3658
-  - volume: 4
-  - issue:  1
+  - volume:
+  - issue:

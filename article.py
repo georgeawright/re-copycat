@@ -191,21 +191,13 @@ class Article:
             name = item["name"] or ""
             orcid = item.get("orcid","") or ""
             email = item.get("email","") or ""
-            if item["affiliations"] is not None:
-                if len(str(item["affiliations"])) > 1:
-                    affiliations = item["affiliations"].split(",")
-                    if "*" in affiliations:
-                        affiliations.remove("*")
-                        author = Contributor(role, name, orcid, email, affiliations)
-                        self.add_contributor(author)
-                        self.contact = author
-                    else:
-                        author = Contributor(role, name, orcid, email, affiliations)
-                        self.add_contributor(author)
-                else:
-                    affiliations = list(str(item["affiliations"]))
-                    author = Contributor(role, name, orcid, email, affiliations)
-                    self.add_contributor(author)
+            affiliations = [code.strip() for code in str(item.get("affiliations") or "").split(",") if code.strip()]
+            is_contact = "*" in affiliations
+            affiliations = [code for code in affiliations if code != "*"]
+            author = Contributor(role, name, orcid, email, affiliations)
+            self.add_contributor(author)
+            if is_contact:
+                self.contact = author
                 
 
         # Add author affiliations

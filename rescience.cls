@@ -30,6 +30,8 @@
 % --- Various packages --------------------------------------------------------
 \RequirePackage{ifthen}
 \RequirePackage{tabularx}
+\RequirePackage{longtable}
+\RequirePackage{booktabs}
 \RequirePackage{tikz}
 \RequirePackage{marginnote}
 \RequirePackage{csquotes}
